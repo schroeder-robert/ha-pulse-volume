@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Audioserver verbinden",
+        "description": "Socket von PipeWire (pipewire-pulse) oder PulseAudio auf dem Host. Im Container /run/user/1000/pulse einbinden.",
+        "data": {
+          "server": "Server",
+          "name": "Name"
+        },
+        "data_description": {
+          "server": "z. B. unix:/run/user/1000/pulse/native"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen. Prüfe, ob der Socket eingebunden ist und der Audioserver läuft.",
+      "no_libpulse": "libpulse konnte in Home Assistant nicht geladen werden."
+    },
+    "abort": {
+      "already_configured": "Dieser Server ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lautstärke",
+        "data": {
+          "volume_step": "Lautstärkeschritt",
+          "max_volume": "Maximale Lautstärke"
+        },
+        "data_description": {
+          "volume_step": "Änderung pro Lauter/Leiser, z. B. vom Drehregler.",
+          "max_volume": "Aus Home Assistant gesetzte Lautstärke überschreitet diesen Wert nie."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Keine Verbindung zu {server}: {error}"
+    },
+    "command_failed": {
+      "message": "Audio-Befehl fehlgeschlagen: {error}"
+    },
+    "no_output": {
+      "message": "Kein Audioausgang verfügbar"
+    },
+    "unknown_output": {
+      "message": "Unbekannter Ausgang {output}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "volume": {
+        "name": "Lautstärke"
+      }
+    }
+  }
+}

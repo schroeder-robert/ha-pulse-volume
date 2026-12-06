@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect audio server",
+        "description": "PipeWire (pipewire-pulse) or PulseAudio socket of the host. In a container, mount /run/user/1000/pulse.",
+        "data": {
+          "server": "Server",
+          "name": "Name"
+        },
+        "data_description": {
+          "server": "e.g. unix:/run/user/1000/pulse/native"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect. Check that the socket is mounted and the audio server runs.",
+      "no_libpulse": "libpulse could not be loaded in Home Assistant."
+    },
+    "abort": {
+      "already_configured": "This server is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Volume",
+        "data": {
+          "volume_step": "Volume step",
+          "max_volume": "Maximum volume"
+        },
+        "data_description": {
+          "volume_step": "Change per volume up/down, e.g. from a rotary knob.",
+          "max_volume": "Volume set from Home Assistant never exceeds this."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Cannot connect to {server}: {error}"
+    },
+    "command_failed": {
+      "message": "Audio command failed: {error}"
+    },
+    "no_output": {
+      "message": "No audio output available"
+    },
+    "unknown_output": {
+      "message": "Unknown output {output}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "volume": {
+        "name": "Volume"
+      }
+    }
+  }
+}
